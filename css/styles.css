@@ -989,10 +989,28 @@ section:nth-child(even) .property-card {
 
 /* Page hero (inner) */
 .page-hero {
+  position: relative;
+  isolation: isolate;
   padding: calc(var(--header-h) + 3rem) 0 3rem;
-  background: var(--cream);
+  background: linear-gradient(100deg, rgba(15, 37, 31, .93), rgba(15, 37, 31, .66)), url("../assets/the-grounds-by-aldar-dubai-silicon-oasis-vitality-community-hero.webp") center/cover;
   border-bottom: 1px solid var(--stone);
+  color: var(--white);
 }
+
+.page-hero h1,
+.page-hero .lead,
+.page-hero .eyebrow {
+  color: var(--white);
+}
+
+.page-hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+html[lang="ar"] body { direction: rtl; text-align: right; }
+html[lang="ar"] .check-list li { padding-right: 1.75rem; padding-left: 0; }
+html[lang="ar"] .check-list li::before { right: 0; left: auto; }
 
 .page-hero.compact {
   padding-bottom: 2rem;

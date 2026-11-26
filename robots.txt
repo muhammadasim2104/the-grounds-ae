@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://the-grounds.ae/sitemap.xml
+Sitemap: https://the-grounds.ae/image-sitemap.xml
