@@ -40,3 +40,32 @@ for (const [file, [heading, copy]] of Object.entries(englishGuides)) {
     writeFileSync(file, original.replace("  <footer", `${section}<footer`));
   }
 }
+
+// The working directory does not contain an authoritative release record. Do
+// not publish broker-like figures or an inferred launch date as project facts.
+const factSensitive = ["index.html", "townhouses.html", "prices.html", "price-list.html", "floor-plans.html", "brochure.html", "location.html"];
+for (const file of factSensitive) {
+  let source = readFileSync(file, "utf8");
+  source = source
+    .replaceAll("from AED 2.85M", "on request")
+    .replaceAll("From AED 2.85M", "Price on request")
+    .replaceAll("From AED 3.5M", "Price on request")
+    .replaceAll("From AED 3.95M", "Price on request")
+    .replaceAll("From AED 4.1M", "Price on request")
+    .replaceAll("AED 4.8M – 4.9M", "Price on request")
+    .replaceAll("From 2.85M", "On request")
+    .replaceAll("from 2.85M", "on request")
+    .replaceAll("Expected launch December 2026", "Launch timing to be confirmed")
+    .replaceAll("Dec 2026", "TBC")
+    .replaceAll("~1,400", "TBC")
+    .replaceAll("2.85M", "On request")
+    .replaceAll("3.5M", "On request")
+    .replaceAll("3.95M", "On request")
+    .replaceAll("4.1M", "On request")
+    .replaceAll("4.8M – 4.9M", "On request")
+    .replaceAll("approximately AED 1,400 per sq. ft.", "with pricing to be confirmed in the current release")
+    .replaceAll("roughly AED 1,400 per sq. ft.", "with unit pricing to be confirmed")
+    .replaceAll("Indicative pricing", "Current pricing")
+    .replaceAll("Starting prices", "Current pricing");
+  writeFileSync(file, source);
+}
