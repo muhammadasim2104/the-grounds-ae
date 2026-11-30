@@ -25,6 +25,20 @@
     });
   }
 
+  document.querySelectorAll('.nav-item-dropdown').forEach((dropdown) => {
+    const button = dropdown.querySelector('button');
+    if (!button) return;
+    button.setAttribute('aria-expanded', 'false');
+    const close = () => { dropdown.classList.remove('is-open'); button.setAttribute('aria-expanded', 'false'); };
+    button.addEventListener('click', () => {
+      const open = dropdown.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', event => { if (!dropdown.contains(event.target)) close(); });
+    dropdown.addEventListener('keydown', event => { if (event.key === 'Escape') { close(); button.focus(); } });
+    dropdown.addEventListener('focusout', event => { if (!dropdown.contains(event.relatedTarget)) close(); });
+  });
+
   document.querySelectorAll(".faq-question").forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = btn.closest(".faq-item");
